@@ -1,0 +1,11 @@
+== EVIDENCIA E1 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/ia-y-evidencias · commit=ce0aa4e · hora=2026-12-02T08:54:15Z
+== QUÉ DEMUESTRA: Versiones del equipo
+== ORDEN: bash -o pipefail -c python3 --version && git --version && docker --version && docker compose version && make --version | head -1
+
+Python 3.12.3
+git version 2.43.0
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+GNU Make 4.3
+
+== CÓDIGO DE SALIDA: 0

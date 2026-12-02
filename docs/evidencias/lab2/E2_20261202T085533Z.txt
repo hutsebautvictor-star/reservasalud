@@ -1,0 +1,14 @@
+== EVIDENCIA E2 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=prueba/e2-push-directo · commit=5aadd60 · hora=2026-12-02T08:55:33Z
+== QUÉ DEMUESTRA: Push directo a main rechazado por el ruleset
+== ORDEN: git -c credential.helper= -c credential.helper=!gh auth git-credential push origin HEAD:refs/heads/main
+
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/hutsebautvictor-star/reservasalud/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+To https://github.com/hutsebautvictor-star/reservasalud.git
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/hutsebautvictor-star/reservasalud.git'
+
+== CÓDIGO DE SALIDA: 1
