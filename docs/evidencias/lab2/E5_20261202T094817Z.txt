@@ -1,0 +1,99 @@
+== EVIDENCIA E5 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/diagnostico-lab2 · commit=c5c3103 · hora=2026-12-02T09:48:17Z
+== QUÉ DEMUESTRA: Hotspots y bus factor del historial; V(G) con Ruff
+== ORDEN: bash -e -o pipefail -c 
+        base=$1
+        service=src/citas_api/servicio_citas.py
+        http=src/citas_api/main.py
+        echo "=== SHA analizado en E4 ==="
+        git rev-parse "$base"
+        git diff --exit-code "$base" -- src/ pyproject.toml
+        echo "=== Ruff: configuración habitual ==="
+        ruff --version
+        ruff check src --output-format concise || test "$?" -eq 1
+        echo "=== Ocho archivos más modificados ==="
+        git log "$base" --format= --name-only |
+            sed "/^$/d" | LC_ALL=C sort | uniq -c | LC_ALL=C sort -rn | sed -n "1,8p"
+        echo "=== Recuento de los archivos comparados ==="
+        for file in "$service" "$http"; do
+            printf "%s %s\n" "$(git rev-list --count "$base" -- "$file")" "$file"
+        done
+        echo "=== Autoría del servicio ==="
+        git shortlog -sn "$base" -- "$service"
+        echo "=== Historial del servicio ==="
+        git log "$base" --date=short --format="%ad %an %s" -- "$service"
+        echo "=== Mensajes originales ==="
+        git log --format="%s" lab2-inicio
+        echo "=== C901: umbral 0 para las sumas por archivo ==="
+        ruff check "$service" "$http" --select C901 --config "lint.mccabe.max-complexity=0" --output-format concise || test "$?" -eq 1
+        echo "=== C901: umbral 1 en src ==="
+        ruff check src --select C901 --config "lint.mccabe.max-complexity=1" --output-format concise
+     bash c5c310307c0b5a5f6836b8de268bd7e623982816
+
+=== SHA analizado en E4 ===
+c5c310307c0b5a5f6836b8de268bd7e623982816
+=== Ruff: configuración habitual ===
+ruff 0.17.6
+src/citas_api/servicio_citas.py:79:13: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+Found 1 error.
+=== Ocho archivos más modificados ===
+     10 src/citas_api/servicio_citas.py
+      3 src/citas_api/main.py
+      2 requirements.txt
+      2 requirements.in
+      2 docs/lab2-ia.md
+      2 docs/lab2-bitacora.md
+      2 docs/evidencias/lab2/INDICE.md
+      1 tests/caracterizacion/test_ejemplo_reservar.py
+=== Recuento de los archivos comparados ===
+10 src/citas_api/servicio_citas.py
+3 src/citas_api/main.py
+=== Autoría del servicio ===
+     8	Marta Ruiz
+     2	Óscar Lema
+=== Historial del servicio ===
+2026-05-11 Marta Ruiz hotfix horario hasta 19:30
+2026-03-02 Marta Ruiz quitar espacios del teléfono también en el historial
+2026-01-12 Óscar Lema no permitir fines de semana
+2025-12-01 Marta Ruiz validar teléfono
+2025-11-17 Marta Ruiz historial de paciente
+2025-10-20 Marta Ruiz arreglo cancelar: 24h y SMS
+2025-10-06 Marta Ruiz cancelar citas
+2025-09-29 Óscar Lema fix: cardiología dura 45 minutos
+2025-09-15 Marta Ruiz añadir SMS de confirmación
+2025-09-08 Marta Ruiz Primera versión de la API de citas
+=== Mensajes originales ===
+chore: punto de partida del Lab 2
+feat(dominio): módulo agenda para la refactorización
+hotfix horario hasta 19:30
+docs: README
+quitar espacios del teléfono también en el historial
+wip justificantes
+no permitir fines de semana
+validar teléfono
+historial de paciente
+docker compose para desarrollo
+arreglo cancelar: 24h y SMS
+cancelar citas
+fix: cardiología dura 45 minutos
+añadir SMS de confirmación
+Primera versión de la API de citas
+=== C901: umbral 0 para las sumas por archivo ===
+src/citas_api/main.py:20:5: C901 `salud` is too complex (1 > 0)
+src/citas_api/main.py:25:5: C901 `especialidades` is too complex (1 > 0)
+src/citas_api/main.py:30:5: C901 `reservar` is too complex (1 > 0)
+src/citas_api/main.py:35:5: C901 `cancelar` is too complex (1 > 0)
+src/citas_api/main.py:41:5: C901 `historial` is too complex (1 > 0)
+src/citas_api/servicio_citas.py:30:9: C901 `__init__` is too complex (1 > 0)
+src/citas_api/servicio_citas.py:40:9: C901 `crear_tablas` is too complex (3 > 0)
+src/citas_api/servicio_citas.py:67:9: C901 `reservar` is too complex (13 > 0)
+src/citas_api/servicio_citas.py:143:9: C901 `cancelar` is too complex (5 > 0)
+src/citas_api/servicio_citas.py:176:9: C901 `historial` is too complex (2 > 0)
+Found 10 errors.
+=== C901: umbral 1 en src ===
+src/citas_api/servicio_citas.py:40:9: C901 `crear_tablas` is too complex (3 > 1)
+src/citas_api/servicio_citas.py:67:9: C901 `reservar` is too complex (13 > 1)
+src/citas_api/servicio_citas.py:143:9: C901 `cancelar` is too complex (5 > 1)
+src/citas_api/servicio_citas.py:176:9: C901 `historial` is too complex (2 > 1)
+Found 4 errors.
+
+== CÓDIGO DE SALIDA: 1

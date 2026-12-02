@@ -64,6 +64,56 @@ Hay **tres flechas rojas**. [compose.yaml](../compose.yaml) conecta la API a Pos
 
 Con Docker parado en este entorno, la instancia del servicio ya falla al intentar crear las tablas en PostgreSQL. Una reserva completa necesita PostgreSQL para guardar la cita y Mailpit para capturar el aviso. Los rechazos tempranos que devuelve `reservar` ocurren antes de consultar la base de datos, una vez que la instancia ha arrancado.
 
+### C.1 · Línea base de SonarQube Cloud
+
+El check de GitHub para `c5c3103` apunta al [proyecto público de ReservaSalud](https://sonarcloud.io/dashboard?id=hutsebautvictor-star_reservasalud2&branch=main). Sonar confirma que la definición de código nuevo es `Previous version` y que el *quality gate* del análisis actual pasó.
+
+El histórico registra tres análisis de `main`. El primero corresponde a `80b32bb` el 1 de diciembre de 2026. El más reciente corresponde a `c5c3103` el 2 de diciembre de 2026 y coincide con `origin/main` al guardar la evidencia. Las ocho métricas de la tabla tienen el mismo valor en ambas revisiones. [E4](evidencias/lab2/E4_20261202T094039Z.txt)
+
+| Medida | Valor | Lectura |
+|---|---:|---|
+| Líneas de código | 431 | Tamaño del código analizado por Sonar. |
+| Mantenibilidad | A | La deuda estimada produce un ratio bajo para el tamaño del proyecto. |
+| Incidencias de mantenibilidad | 18 | Problemas que Sonar clasifica como *code smells*. |
+| Deuda técnica | 36 min | Tiempo de remediación estimado por Sonar. |
+| Ratio de deuda técnica | 0,3 % | Estimación de la deuda en relación con el coste de desarrollo. |
+| Vulnerabilidades | 7 | Hallazgos de seguridad registrados en el análisis. |
+| *Security hotspots* | 0 | Sonar no registró puntos de seguridad pendientes de revisión. |
+| Líneas duplicadas | 0,0 % | Duplicación que Sonar detectó en el alcance analizado. |
+
+### C.2 · Complejidad ciclomática
+
+Ejecuté Ruff 0.17.6 en la misma revisión de E4. Con la configuración habitual apareció un aviso B904 por el encadenamiento de la excepción al leer una fecha inválida. Con C901 y umbral 1, Ruff midió `V(G) = 13` para `reservar` y `V(G) = 5` para `cancelar`. [E5](evidencias/lab2/E5_20261202T094817Z.txt)
+
+En `cancelar` conté cuatro decisiones: si la cita existe, si sigue activa, si el inicio ya pasó y si faltan menos de 24 horas. Por tanto, `V(G) = 4 + 1 = 5`. Los casos de cita inexistente y cita ya cancelada se deciden antes de consultar el reloj. Las pruebas del límite de 24 horas requieren controlar la hora de referencia para que el resultado sea repetible.
+
+Propongo para el código nuevo un máximo de 10 por función. Es el umbral habitual de Ruff para C901 y habría señalado las 13 rutas independientes de `reservar`.
+
+### C.3 · Hotspots y bus factor
+
+Para sumar la complejidad por archivo, usé también C901 con umbral 0, que incluye las funciones cuya complejidad es 1.
+
+| Archivo | Commits que lo tocan | Suma de V(G) | Cambios × V(G) |
+|---|---:|---:|---:|
+| `src/citas_api/servicio_citas.py` | 10 | 24 | 240 |
+| `src/citas_api/main.py` | 3 | 5 | 15 |
+
+`servicio_citas.py` es el hotspot principal, con una puntuación **16 veces** superior a `main.py`. Marta Ruiz hizo **8 de 10 cambios (80 %)** en ese archivo. Esa concentración deja una parte importante del conocimiento del servicio en una persona y aumenta el riesgo de bloqueo si no está disponible. Es una señal de riesgo de *bus factor* basada en el historial.
+
+En `lab2-inicio`, **4 de 15** títulos siguen Conventional Commits. Son los que combinan un tipo y un separador `: `: `chore`, `feat(dominio)`, `docs` y `fix`.
+
+### C.4 · Ratio de deuda técnica
+
+E4 registra **431 líneas** y **36 minutos de deuda técnica**. A 30 minutos por línea, el coste estimado de desarrollo es `431 × 30 = 12 930 min`. El ratio es `36 ÷ 12 930 × 100 = 0,2784 %`, que redondeado a un decimal es **0,3 %**, igual a SonarQube.
+
+La A de mantenibilidad indica una deuda estimada baja para el tamaño del proyecto. El riesgo al modificarlo también depende de la complejidad de `reservar`, de sus dependencias externas y de la concentración de cambios en el servicio.
+
+### C.5 · Evaluación de seguridad
+
+La revisión estática identificó un riesgo de confidencialidad. Se asignó severidad **alta** por la posible exposición de datos de citas de terceros. El plan de ReservaSalud prevé **7 días** para corregir un hallazgo de esa severidad.
+
+En la revisión de E4, SonarQube Cloud sí registró el hallazgo como **vulnerabilidad de seguridad** con severidad **BLOCKER**. El proyecto tenía **0 hotspots de seguridad**. La descripción técnica y la mitigación prevista están en el borrador privado de seguridad del repositorio. La Parte E incorporará una consulta parametrizada y comprobará que el historial sigue seleccionando las citas del paciente correspondiente.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
