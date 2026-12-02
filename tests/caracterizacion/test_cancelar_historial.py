@@ -102,6 +102,26 @@ def test_historial_de_otro_telefono_devuelve_lista_vacia(cliente, buzon_sms):
     assert mensajes[0]["asunto"] == "Cita confirmada"
 
 
+def test_historial_devuelve_solo_las_citas_de_cada_telefono(cliente):
+    inicio = dia_laborable(hora=10)
+    cita_a = reservar_cita(
+        cliente, paciente="Paciente A", telefono="600111222", inicio=inicio.isoformat()
+    )
+    cita_b = reservar_cita(
+        cliente,
+        paciente="Paciente B",
+        telefono="600111333",
+        inicio=inicio.replace(hour=11).isoformat(),
+    )
+
+    historial_a = cliente.get("/pacientes/600111222/citas")
+    historial_b = cliente.get("/pacientes/600111333/citas")
+
+    assert historial_a.status_code == historial_b.status_code == 200
+    assert [cita["id"] for cita in historial_a.json()] == [cita_a["id"]]
+    assert [cita["id"] for cita in historial_b.json()] == [cita_b["id"]]
+
+
 def test_catalogo_de_especialidades_y_duraciones(cliente, buzon_sms):
     respuesta = cliente.get("/especialidades")
 
