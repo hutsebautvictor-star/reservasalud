@@ -66,6 +66,27 @@ Con Docker parado en este entorno, la instancia del servicio ya falla al intenta
 
 ## Sesión 2 (Partes D a F)
 
+### E.1–E.4 · Caracterización del servicio heredado
+
+Ejecuté la prueba de ejemplo y añadí 29 casos sobre reserva, horario, cancelación, historial y catálogo. Los 30 casos pasaron con PostgreSQL y Mailpit aislados del entorno de E3. Las pruebas comprueban tanto las respuestas HTTP como los efectos en el buzón.
+
+| Clase de horario | Caso | Resultado |
+|---|---|---|
+| Antes de abrir | Laborable a las 07:45 | 422 |
+| En horario y en un cuarto de hora | Laborable a las 10:00 | 201 |
+| Después del último inicio | Laborable a las 19:45 | 422 |
+| Minuto fuera de la cuadrícula | Laborable a las 10:07 | 422 |
+| Fin de semana | Sábado a las 10:00 | 422 |
+
+| Límite | Justo debajo | En el límite | Justo encima |
+|---|---|---|---|
+| Apertura | 07:45 → 422 | 08:00 → 201 | 08:15 → 201 |
+| Último inicio | 19:15 → 201 | 19:30 → 201 | 19:45 → 422 |
+
+Cardiología acepta un inicio a las 19:30 y termina a las 20:15. Las citas de cardiología de 10:00–10:45 y 10:15–11:00 se asignaron a la misma profesional y se solaparon 30 minutos. La prueba fija ese comportamiento y el hallazgo se registra en el [issue #10](https://github.com/hutsebautvictor-star/reservasalud/issues/10).
+
+Para la cancelación, las pruebas crean citas con al menos siete días de antelación. El límite de 24 horas usa el reloj del proceso. En la Parte G, con un reloj fijo, comprobaré 24 h 01 min y 24 h exactas como admitidas y 23 h 59 min como rechazada.
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
