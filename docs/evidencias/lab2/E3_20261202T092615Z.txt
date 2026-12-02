@@ -1,0 +1,56 @@
+== EVIDENCIA E3 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/bitacora-sesion-1 · commit=4613c46 · hora=2026-12-02T09:26:15Z
+== QUÉ DEMUESTRA: Reserva creada, historial y SMS en Mailpit
+== ORDEN: bash -e -o pipefail -c 
+    echo "=== POST /citas ==="
+    curl -sS --fail-with-body --max-time 15 -w "\nHTTP %{http_code}\n" -X POST       -H "Content-Type: application/json" --data "$1"       http://localhost:18000/citas
+    echo "=== GET /pacientes/600111444/citas ==="
+    curl -fsS --max-time 10 -w "\nHTTP %{http_code}\n"       http://localhost:18000/pacientes/600111444/citas
+    echo "=== Mailpit ==="
+    curl -fsS --max-time 10 http://localhost:18025/api/v1/messages | python3 -m json.tool --no-ensure-ascii
+   bash {"paciente":"Paciente Prueba Tres","telefono":"600 111 444","especialidad":"cardiologia","inicio":"2026-12-09T10:00:00"}
+
+=== POST /citas ===
+{"id":1,"profesional":"Dra. Lucía Ferrer","especialidad":"cardiologia","inicio":"2026-12-09T10:00:00","fin":"2026-12-09T10:45:00"}
+HTTP 201
+=== GET /pacientes/600111444/citas ===
+[{"id":1,"profesional":"Dra. Lucía Ferrer","especialidad":"cardiologia","inicio":"2026-12-09T10:00:00","fin":"2026-12-09T10:45:00","estado":"activa"}]
+HTTP 200
+=== Mailpit ===
+{
+    "total": 1,
+    "unread": 1,
+    "count": 1,
+    "messages_count": 1,
+    "messages_unread": 1,
+    "start": 0,
+    "tags": [],
+    "messages": [
+        {
+            "ID": "65aVU4xkJvhmysTzSaANpS",
+            "MessageID": "5jrjw427nYdDtTFHBQDD1j@mailpit",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "avisos@reservasalud.test"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "600111444@sms.reservasalud.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Cita confirmada",
+            "Created": "2026-12-02T09:26:15.951Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 611,
+            "Attachments": 0,
+            "Snippet": "ReservaSalud: cita de cardiologia el 09/12/2026 a las 10:00 con Dra. Lucía Ferrer. Ref. 1"
+        }
+    ]
+}
+
+== CÓDIGO DE SALIDA: 0

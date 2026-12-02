@@ -5,6 +5,65 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 
 ## Sesión 1 (Partes 0 a C)
 
+- B.2. La reserva ficticia de cardiología del 9 de diciembre, de 10:00 a 10:45, devolvió HTTP 201 e ID `1`. El historial devolvió HTTP 200 y mostró la misma cita como activa. Mailpit capturó «Cita confirmada» con la misma referencia. [E3](evidencias/lab2/E3_20261202T092615Z.txt)
+
+### B.3 · Reglas del dominio
+
+`SolicitudCita` en [main.py](../src/citas_api/main.py) exige cuatro campos de texto: paciente, teléfono, especialidad e inicio. Una solicitud que incumple ese esquema recibe HTTP 422 con los errores de validación de FastAPI. Los mensajes siguientes corresponden a las reglas de [ServicioCitas](../src/citas_api/servicio_citas.py).
+
+**Reserva**
+
+| Regla | HTTP | Mensaje o resultado |
+|---|---:|---|
+| La especialidad debe ser `cardiologia`, `dermatologia` o `medicina_general`. | 422 | Especialidad desconocida |
+| El nombre del paciente y el teléfono deben tener valor. | 422 | Faltan datos del paciente |
+| El servicio quita los espacios del teléfono. Para validarlo, retira los signos `+` iniciales y exige al menos nueve dígitos. | 422 | Teléfono no válido |
+| El inicio debe poder convertirse con `datetime.fromisoformat`. | 422 | Fecha no válida |
+| El inicio debe ser igual o posterior a la hora que lee del reloj. | 422 | No se puede reservar en el pasado |
+| La consulta abre de lunes a viernes. | 422 | La consulta no abre en fin de semana |
+| El inicio debe caer en un múltiplo de 15 minutos y tener los segundos a cero. | 422 | Las citas empiezan cada 15 minutos |
+| El inicio debe estar entre las 08:00 y las 19:30, incluidos ambos extremos. | 422 | Fuera del horario de consulta |
+| El servicio busca profesionales de la especialidad por orden de ID. Considera ocupado a quien tenga una cita activa con el mismo inicio. | 409 si ninguno está libre | No hay profesionales libres |
+| La cita dura 45 minutos en cardiología y 30 minutos en las otras especialidades. La reserva guarda la cita activa y envía el aviso de confirmación. | 201 | ID, profesional, especialidad, inicio y fin |
+
+**Cancelación**
+
+| Regla | HTTP | Mensaje o resultado |
+|---|---:|---|
+| La cita debe existir. | 404 | La cita no existe |
+| La cita debe estar activa. | 409 | La cita ya estaba cancelada |
+| El inicio de la cita debe ser igual o posterior a la hora que lee del reloj. | 409 | La cita ya ha pasado |
+| Deben faltar al menos 24 horas para el inicio. | 409 | Solo se puede cancelar con 24 horas de antelación |
+| Si se cumplen las condiciones, la cita pasa a cancelada y se envía el aviso. | 204 | Respuesta sin cuerpo |
+
+**Tres rechazos observados**
+
+| Cambio respecto de E3 | HTTP | `detail` |
+|---|---:|---|
+| Especialidad `odontologia`. | 422 | Especialidad desconocida |
+| Inicio el sábado 12 de diciembre de 2026 a las 10:00. | 422 | La consulta no abre en fin de semana |
+| Inicio el miércoles 9 de diciembre de 2026 a las 07:45. | 422 | Fuera del horario de consulta |
+
+Tras los tres intentos, el historial conservaba la cita activa con ID 1 y Mailpit seguía mostrando un solo aviso para ese paciente ficticio.
+
+### B.4 · Mapa de componentes
+
+```mermaid
+flowchart LR
+    cliente["Navegador o curl"] -->|POST /citas| api["main.py · FastAPI"]
+    api -->|reserva| servicio["ServicioCitas"]
+    servicio -->|SQLAlchemy| postgres["PostgreSQL"]
+    servicio -->|SMTP| mailpit["Mailpit"]
+    servicio -->|datetime.now| reloj["Reloj del sistema"]
+    linkStyle 2 stroke:#b42318,stroke-width:3px;
+    linkStyle 3 stroke:#b42318,stroke-width:3px;
+    linkStyle 4 stroke:#b42318,stroke-width:3px;
+```
+
+Hay **tres flechas rojas**. [compose.yaml](../compose.yaml) conecta la API a PostgreSQL mediante `DATABASE_URL` y a Mailpit mediante `SMTP_HOST` y `SMTP_PORT`. La API espera a que PostgreSQL esté sano y a que Mailpit haya arrancado. La consulta del reloj ocurre en el proceso de Python.
+
+Con Docker parado en este entorno, la instancia del servicio ya falla al intentar crear las tablas en PostgreSQL. Una reserva completa necesita PostgreSQL para guardar la cita y Mailpit para capturar el aviso. Los rechazos tempranos que devuelve `reservar` ocurren antes de consultar la base de datos, una vez que la instancia ha arrancado.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
