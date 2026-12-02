@@ -286,3 +286,101 @@ git switch docs/ia-y-evidencias
 ```
 
 En **E2b**, busca `"name": "main protegida"`, `"enforcement": "active"` y código `0`. Antes de hacer tu commit, comprueba que las tres evidencias llevan `alumno=E028` y el repositorio correcto, que `docs/evidencias/lab2/INDICE.md` contiene **E1, E2 y E2b**, y que `bash scripts/verificar_lab2.sh` da `OK` para la declaración y `estudiante.env`. Los avisos de partes posteriores son esperables. Con eso, sube tu declaración y las evidencias juntas en el PR de A.7.
+
+## Entrada 11
+
+**Prompt:**
+
+> A.7 está completado. El PR #6 se fusionó, main está sincronizada y las evidencias E1, E2 y E2b están en el índice. ¿Cómo empezarías la Parte B? Comprueba los puertos contra el ZIP y dime qué resultado verificarías antes de intentar la primera reserva.
+
+**Respuesta de la IA:**
+
+Empezaría por **B.1, arrancar el entorno en Ubuntu (WSL2)**. Desde `/home/victo/reservasalud`, ejecuta:
+```bash
+make entorno &&
+source .venv/bin/activate &&
+make arrancar &&
+docker compose ps
+```
+
+Cotejé `compose.yaml` y `README.md` del ZIP. **Desde tu equipo, usa `18000` para la API y `18025` para Mailpit.** Los puertos `8000` y `8025` que aparecen en B.2 y E3 son los internos de los contenedores. [ZIP inicial](<C:/Users/victo/Desktop/Calidad/Lab 2/reservasalud-lab2.zip>) · [Guía, pp. 24–26](<C:/Users/victo/Desktop/Calidad/Lab 2/CS-T2-03_LAB_Lab2_Diagnostico_Plan_ACS_Arquitectura_ESTUDIANTE.pdf>)
+
+| Servicio     | Puerto en tu equipo | Puerto en el contenedor |
+| ------------ | ------------------- | ----------------------- |
+| API          | `18000`             | `8000`                  |
+| Mailpit web  | `18025`             | `8025`                  |
+| Mailpit SMTP | `11025`             | `1025`                  |
+| PostgreSQL   | `15432`             | `5432`                  |
+
+**Antes de la primera reserva**, comprobaría que `docker compose ps` muestra los tres servicios en marcha, con `postgres` en **`healthy`**. Después verificaría que [Mailpit abre](http://localhost:18025) y que la API responde:
+```rust
+curl -fsS -w '\nHTTP %{http_code}\n' http://localhost:18000/salud
+```
+
+El resultado esperado es `{"estado":"ok"}` y `HTTP 200`. Con esas comprobaciones hechas, puedes abrir la [documentación interactiva de la API](http://localhost:18000/docs) y pasar a B.2.
+
+## Entrada 12
+
+**Prompt:**
+
+> B.1 está completado. PostgreSQL está healthy, la API responde en el puerto 18000 y Mailpit abre en el 18025. ¿Cómo harías B.2 con una cita ficticia y qué salidas guardarías en E3 para demostrar que la reserva quedó registrada y que llegó el SMS?
+
+**Respuesta de la IA:**
+
+Haría la primera reserva **dentro de la captura de E3**. Así queda un solo `POST` y puedes relacionar su respuesta con la cita del historial y el aviso de Mailpit. Uso el paciente ficticio de la guía, el **9 de diciembre de 2026 a las 10:00**, y los puertos del ZIP. Si ejecutas el paso después de esa fecha, elige otro día laborable futuro. [Guía, B.2 y E3, pp. 25–26](<C:/Users/victo/Desktop/Calidad/Lab 2/CS-T2-03_LAB_Lab2_Diagnostico_Plan_ACS_Arquitectura_ESTUDIANTE.pdf>)
+
+
+
+Desde `/home/victo/reservasalud`, ejecuta:
+```swift
+git switch -c docs/bitacora-sesion-1 &&
+bash scripts/evidencia.sh E3 "Reserva creada, historial y SMS en Mailpit" \
+  bash -o pipefail -c '
+    curl -fsS -w "\nHTTP %{http_code}\n" -X POST \
+      -H "Content-Type: application/json" --data "$1" \
+      http://localhost:18000/citas &&
+    curl -fsS -w "\nHTTP %{http_code}\n" \
+      http://localhost:18000/pacientes/600111444/citas &&
+    curl -fsS http://localhost:18025/api/v1/messages | python3 -m json.tool
+  ' bash '{"paciente":"Paciente Prueba Tres","telefono":"600 111 444","especialidad":"cardiologia","inicio":"2026-12-09T10:00:00"}'
+```
+
+En el archivo **`E3_*.txt`** buscaría estas tres salidas:
+
+| Salida                           | Qué debe demostrar                                                                                                                                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /citas`                    | **HTTP 201**, un `id` y un profesional asignado. La cita de cardiología empieza a las `10:00` y termina a las `10:45`.                                                                    |
+| `GET /pacientes/600111444/citas` | **HTTP 200** y una cita `activa` con **el mismo `id`**, especialidad y horario.                                                                                                           |
+| Mailpit                          | Un mensaje para `600111444@sms.reservasalud.test`, con asunto **`Cita confirmada`** y la fecha y hora de esa cita en `Snippet`. Si aparece `Ref.`, coteja también ese número con el `id`. |
+
+Abre el archivo completo en `docs/evidencias/lab2/`. Comprueba que la cabecera lleva `alumno=E028`, que el pie dice `== CÓDIGO DE SALIDA: 0` y que `INDICE.md` contiene la fila de E3. Referencia esa evidencia en tu bitácora y súbela con el PR al terminar la Parte B.
+
+## Entrada 13
+
+**Prompt:**
+
+> B.2 está comprobado. E3 contiene la reserva con HTTP 201 e ID 1, el historial con HTTP 200 y la misma cita activa, y el mensaje de Mailpit con Ref. 1. ¿Cómo abordarías B.3 y B.4? Dime qué archivos y funciones consultarías para identificar las reglas del dominio y las dependencias externas del servicio.
+
+**Respuesta de la IA:**
+
+Empezaría por `src/citas_api/servicio_citas.py`. **Para B.3, sigue las decisiones que toma el servicio. Para B.4, sigue las llamadas que hace para completar la reserva.** [Guía, B.3 y B.4, pp. 26–27](<C:/Users/victo/Desktop/Calidad/Lab 2/CS-T2-03_LAB_Lab2_Diagnostico_Plan_ACS_Arquitectura_ESTUDIANTE.pdf>)
+
+### B.3 · Reglas del dominio
+
+- **`ServicioCitas.reservar` (línea 67).** Lee las validaciones en orden y busca los `HTTPException`. Luego sigue el cálculo de `fin` y la consulta que decide si un profesional está disponible. Esas dos partes también expresan reglas, aunque la reserva termine con éxito.
+- **`ServicioCitas.cancelar` (línea 143).** Sigue el orden de las comprobaciones sobre la cita recuperada, su estado y el tiempo que falta para que empiece.
+- **`src/citas_api/main.py`.** Consulta `SolicitudCita` y el endpoint `reservar` para distinguir qué valida FastAPI al recibir el JSON y qué decide después `ServicioCitas`.
+
+Usa la solicitud válida de E3 como referencia. En `/docs`, cambia **un dato por intento** y provoca tres rechazos por motivos distintos. Puedes explorar especialidad, día y hora. En cada intento, compara el HTTP y `detail` observados con la condición del código que esperabas activar.
+
+### B.4 · Dependencias externas
+
+Sigue `POST /citas` desde `main.py` hasta `servicio.reservar(...)`. Luego localiza estas llamadas en `servicio_citas.py` y usa el recurso que hay detrás de cada una para dibujar tus flechas:
+
+| Llamada que buscaría                                                     | Qué seguir en el mapa                                                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `create_engine(...)` en `__init__` y `self.engine.begin()` en `reservar` | La conexión con **PostgreSQL**. `crear_tablas()` también te muestra cuándo se usa durante el arranque. |
+| `smtplib.SMTP(...)` y `send_message(...)`                                | La entrega del aviso al servidor SMTP de **Mailpit**.                                                  |
+| `datetime.now()`                                                         | La lectura del **reloj del sistema** para decidir si el inicio está en el pasado.                      |
+
+Contrasta `DATABASE_URL`, `SMTP_HOST`, `SMTP_PORT` y `depends_on` con `compose.yaml`. Una vez dibujado el mapa, comprueba qué flechas dependen de contenedores y cuáles se ejecutan en el propio proceso. Esa distinción te servirá para explicar qué pasa si intentas probar `reservar` con Docker parado.
