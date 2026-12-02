@@ -1,0 +1,48 @@
+== EVIDENCIA E6 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=fix/inyeccion-historial · commit=6f8382a · hora=2026-12-02T10:34:13Z
+== QUÉ DEMUESTRA: Suite de caracterización completa en verde
+== ORDEN: .venv/bin/pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/victo/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/victo/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 31 items
+
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_con_antelacion_actualiza_historial_y_envia_sms PASSED [  3%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_dos_veces_devuelve_409_y_envia_un_solo_sms_de_cancelacion PASSED [  6%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_cita_inexistente_devuelve_404_sin_sms PASSED [  9%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_libera_el_hueco PASSED [ 12%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_ordena_por_inicio_e_incluye_estados PASSED [ 16%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_de_otro_telefono_devuelve_lista_vacia PASSED [ 19%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_devuelve_solo_las_citas_de_cada_telefono PASSED [ 22%]
+tests/caracterizacion/test_cancelar_historial.py::test_catalogo_de_especialidades_y_duraciones PASSED [ 25%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 29%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[07:45] PASSED [ 32%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[08:00] PASSED [ 35%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[08:15] PASSED [ 38%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[10:00] PASSED [ 41%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[10:07] PASSED [ 45%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[19:15] PASSED [ 48%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[19:30] PASSED [ 51%]
+tests/caracterizacion/test_horario.py::test_particiones_y_limites_del_horario[19:45] PASSED [ 54%]
+tests/caracterizacion/test_horario.py::test_el_fin_de_semana_no_admite_reservas PASSED [ 58%]
+tests/caracterizacion/test_horario.py::test_cardiologia_a_las_1930_termina_a_las_2015 PASSED [ 61%]
+tests/caracterizacion/test_reservar.py::test_cardiologia_dura_45_minutos PASSED [ 64%]
+tests/caracterizacion/test_reservar.py::test_un_inicio_ocupado_asigna_el_siguiente_profesional PASSED [ 67%]
+tests/caracterizacion/test_reservar.py::test_sin_profesionales_libres_devuelve_409_y_no_envia_sms PASSED [ 70%]
+tests/caracterizacion/test_reservar.py::test_telefono_con_espacios_se_normaliza_para_el_sms PASSED [ 74%]
+tests/caracterizacion/test_reservar.py::test_confirmacion_incluye_el_texto_completo PASSED [ 77%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[especialidad] PASSED [ 80%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[paciente-vacio] PASSED [ 83%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[telefono-corto] PASSED [ 87%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[guiones] PASSED [ 90%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[fecha-ilegible] PASSED [ 93%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[pasado] PASSED [ 96%]
+tests/caracterizacion/test_reservar.py::test_inicios_distintos_permiten_solapamiento_en_cardiologia PASSED [100%]
+
+============================== 31 passed in 3.46s ==============================
+
+== CÓDIGO DE SALIDA: 0
