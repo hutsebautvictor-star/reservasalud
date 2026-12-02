@@ -1,0 +1,7 @@
+# Índice de evidencias · Lab 2 · E028
+
+| ID | Qué demuestra | Archivo | Commit | Enlace (PR, ejecución del pipeline o Release) |
+|---|---|---|---|---|
+| E1 | Versiones del equipo | [E1_20261202T085415Z.txt](E1_20261202T085415Z.txt) | `ce0aa4e` | [PR #6](https://github.com/hutsebautvictor-star/reservasalud/pull/6) |
+| E2 | Push directo a main rechazado por el ruleset | [E2_20261202T085533Z.txt](E2_20261202T085533Z.txt) | `5aadd60` | [PR #6](https://github.com/hutsebautvictor-star/reservasalud/pull/6) |
+| E2b | Ruleset activo en el repositorio | [E2b_20261202T085536Z.txt](E2b_20261202T085536Z.txt) | `ce0aa4e` | [PR #6](https://github.com/hutsebautvictor-star/reservasalud/pull/6) |
