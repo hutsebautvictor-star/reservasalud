@@ -95,14 +95,14 @@ Hice cinco ejecuciones por suite con la caché de pytest desactivada. La duraci�
 
 | Suite | Casos | Media por ejecución | Media por prueba |
 |---|---:|---:|---:|
-| Caracterización con PostgreSQL y Mailpit | 31 | 3,488 s | 112.5 ms |
-| Unitarias con dobles | 13 | 0,022 s | 1.7 ms |
+| Caracterización con PostgreSQL y Mailpit | 31 | 3,488 s | 112,5 ms |
+| Unitarias con dobles | 13 | 0,022 s | 1,7 ms |
 
 Proyección para 400 pruebas usando las medias por caso:
 
-- Solo caracterización: `400 × 112.5 ms = 45.000 s`.
-- Pirámide con 90 % unitarias: `360 × 1.7 ms + 40 × 112.5 ms = 5.112 s`.
-- Cociente estimado: `45.000 ÷ 5.112 ≈ 8.8`. La proyección usa tiempos por caso y el arranque de pytest queda fuera de esa cuenta.
+- Solo caracterización: `400 × 112,5 ms = 45 s`.
+- Pirámide con 90 % unitarias: `360 × 1,7 ms + 40 × 112,5 ms = 5,112 s`.
+- Cociente estimado: `45 ÷ 5,112 ≈ 8,8`. La proyección usa tiempos por caso y el arranque de pytest queda fuera de esa cuenta.
 
 Las 13 unitarias pasaron con PostgreSQL y Mailpit de pruebas detenidos. Esto verifica el requisito RC-3 de capacidad para ser probado del Plan de ACS. Las pruebas de cancelación mantienen fija la cita y cambian el instante del reloj: 24 h 01 min y 24 h exactas permiten cancelar, y 23 h 59 min conserva la cita activa. [E10b](evidencias/lab2/E10b_20261203T094432Z.txt)
 

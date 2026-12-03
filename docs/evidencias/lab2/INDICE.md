@@ -9,5 +9,5 @@
 | E6 | Suite de caracterización completa en verde | [E6_20261202T103413Z.txt](E6_20261202T103413Z.txt) | `6f8382a` | [PR #12](https://github.com/hutsebautvictor-star/reservasalud/pull/12) |
 | E8 | Revisión estructural de citas-api por ChatGPT | [E8_revision-ia.md](E8_revision-ia.md) | `0f37434` | [PR #13](https://github.com/hutsebautvictor-star/reservasalud/pull/13) |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261203T094044Z.txt](E9_20261203T094044Z.txt) | `b3955e7` | [PR #14](https://github.com/hutsebautvictor-star/reservasalud/pull/14) |
-| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261203T094404Z.txt](E10a_20261203T094404Z.txt) | `4923540` |  |
-| E10b | Unitarias en verde con PostgreSQL y Mailpit de pruebas detenidos | [E10b_20261203T094432Z.txt](E10b_20261203T094432Z.txt) | `4923540` |  |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261203T094404Z.txt](E10a_20261203T094404Z.txt) | `4923540` | [PR #15](https://github.com/hutsebautvictor-star/reservasalud/pull/15) |
+| E10b | Unitarias en verde con PostgreSQL y Mailpit de pruebas detenidos | [E10b_20261203T094432Z.txt](E10b_20261203T094432Z.txt) | `4923540` | [PR #15](https://github.com/hutsebautvictor-star/reservasalud/pull/15) |
