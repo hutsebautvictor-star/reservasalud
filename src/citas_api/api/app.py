@@ -50,7 +50,7 @@ def dependencias_de_produccion() -> Dependencias:
 
     url = os.environ.get(
         "DATABASE_URL",
-        "postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud",
+        "postgresql+psycopg://reservasalud@localhost:15432/reservasalud",
     )
     notificador = NotificadorSMTP(
         os.environ.get("SMTP_HOST", "localhost"), int(os.environ.get("SMTP_PORT", "11025"))
