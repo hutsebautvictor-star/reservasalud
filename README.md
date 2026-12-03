@@ -18,9 +18,9 @@ make arrancar      # todo, con la API en http://localhost:18000/docs
 Mailpit muestra los «SMS» enviados en <http://localhost:18025>.
 
 Si ejecutas Uvicorn directamente en WSL, configura `DATABASE_URL` con los datos de conexión.
-También puedes usar el destino local predeterminado (`localhost:15432`) y proporcionar la
-contraseña mediante el archivo `.pgpass` de PostgreSQL. `make arrancar` configura la conexión
-del entorno de prácticas mediante Compose.
+Para conectar a la base local predeterminada en `localhost:15432`, puedes proporcionar su
+contraseña en `PGPASSWORD`. `make arrancar` configura la conexión del entorno de prácticas
+mediante Compose.
 
 ## API
 
