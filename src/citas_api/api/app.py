@@ -42,16 +42,25 @@ class SolicitudCita(BaseModel):
 
 
 def dependencias_de_produccion() -> Dependencias:
-    from sqlalchemy import create_engine
+    from sqlalchemy import URL, create_engine
 
     from citas_api.adaptadores.notificador_smtp import NotificadorSMTP
     from citas_api.adaptadores.reloj_sistema import RelojSistema
     from citas_api.adaptadores.repositorio_sql import RepositorioCitasSQL
 
-    url = os.environ.get(
-        "DATABASE_URL",
-        "postgresql+psycopg://reservasalud@localhost:15432/reservasalud",
-    )
+    url: str | URL | None = os.environ.get("DATABASE_URL")
+    if url is None:
+        password = os.environ.get("PGPASSWORD")
+        if not password:
+            raise RuntimeError("Configura DATABASE_URL o PGPASSWORD para conectar PostgreSQL")
+        url = URL.create(
+            "postgresql+psycopg",
+            username="reservasalud",
+            password=password,
+            host="localhost",
+            port=15432,
+            database="reservasalud",
+        )
     notificador = NotificadorSMTP(
         os.environ.get("SMTP_HOST", "localhost"), int(os.environ.get("SMTP_PORT", "11025"))
     )
