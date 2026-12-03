@@ -1,0 +1,14 @@
+== EVIDENCIA E9 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=refactor/puertos-adaptadores · commit=b3955e7 · hora=2026-12-03T09:40:44Z
+== QUÉ DEMUESTRA: Refactorización por pasos y caracterización en verde sin el servicio heredado
+== ORDEN: bash -c git log --oneline main..HEAD && test ! -e src/citas_api/servicio_citas.py && { ls src/citas_api/servicio_citas.py 2>&1 || true; } && .venv/bin/pytest -m caracterizacion -q
+
+b3955e7 refactor: retirar ServicioCitas tras migrar a puertos y adaptadores
+1585639 refactor(api): componer FastAPI con puertos y adaptadores
+946be5f refactor(adaptadores): implementar PostgreSQL, SMTP y reloj
+e8cd0a3 refactor(aplicacion): orquestar reserva, cancelación e historial
+87d9424 refactor(dominio): extraer reglas de citas y definir puertos
+ls: cannot access 'src/citas_api/servicio_citas.py': No such file or directory
+...............................                                          [100%]
+31 passed in 3.17s
+
+== CÓDIGO DE SALIDA: 0

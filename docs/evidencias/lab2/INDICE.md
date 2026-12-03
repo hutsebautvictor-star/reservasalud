@@ -8,3 +8,4 @@
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261202T092615Z.txt](E3_20261202T092615Z.txt) | `4613c46` | [PR #7](https://github.com/hutsebautvictor-star/reservasalud/pull/7) |
 | E6 | Suite de caracterización completa en verde | [E6_20261202T103413Z.txt](E6_20261202T103413Z.txt) | `6f8382a` | [PR #12](https://github.com/hutsebautvictor-star/reservasalud/pull/12) |
 | E8 | Revisión estructural de citas-api por ChatGPT | [E8_revision-ia.md](E8_revision-ia.md) | `0f37434` | [PR #13](https://github.com/hutsebautvictor-star/reservasalud/pull/13) |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261203T094044Z.txt](E9_20261203T094044Z.txt) | `b3955e7` | [PR #14](https://github.com/hutsebautvictor-star/reservasalud/pull/14) |
