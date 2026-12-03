@@ -13,3 +13,5 @@
 | E10b | Unitarias en verde con PostgreSQL y Mailpit de pruebas detenidos | [E10b_20261203T094432Z.txt](E10b_20261203T094432Z.txt) | `4923540` | [PR #15](https://github.com/hutsebautvictor-star/reservasalud/pull/15) |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261203T101659Z.txt](E11a_20261203T101659Z.txt) | `e123ffa` | [PR #16](https://github.com/hutsebautvictor-star/reservasalud/pull/16) |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261203T101659Z.txt](E11b_20261203T101659Z.txt) | `e123ffa` | [PR #16](https://github.com/hutsebautvictor-star/reservasalud/pull/16) |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261203T141212Z.txt](E12a_20261203T141212Z.txt) | `981458e` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261203T141213Z.txt](E12b_20261203T141213Z.txt) | `981458e` |  |
