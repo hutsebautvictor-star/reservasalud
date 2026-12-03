@@ -11,3 +11,5 @@
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261203T094044Z.txt](E9_20261203T094044Z.txt) | `b3955e7` | [PR #14](https://github.com/hutsebautvictor-star/reservasalud/pull/14) |
 | E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261203T094404Z.txt](E10a_20261203T094404Z.txt) | `4923540` | [PR #15](https://github.com/hutsebautvictor-star/reservasalud/pull/15) |
 | E10b | Unitarias en verde con PostgreSQL y Mailpit de pruebas detenidos | [E10b_20261203T094432Z.txt](E10b_20261203T094432Z.txt) | `4923540` | [PR #15](https://github.com/hutsebautvictor-star/reservasalud/pull/15) |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261203T101659Z.txt](E11a_20261203T101659Z.txt) | `e123ffa` |  |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261203T101659Z.txt](E11b_20261203T101659Z.txt) | `e123ffa` |  |
