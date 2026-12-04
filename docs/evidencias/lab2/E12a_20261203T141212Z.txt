@@ -1,0 +1,40 @@
+== EVIDENCIA E12a · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=test/g0-lab2 · commit=981458e · hora=2026-12-03T14:12:12Z
+== QUÉ DEMUESTRA: G0: Gitleaks bloquea un secreto
+== ORDEN: git commit -m test: prueba G0 Gitleaks
+
+[WARNING] Unstaged files detected.
+[INFO] Stashing unstaged files to /home/victo/.cache/pre-commit/patch1796307132-10889.
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+Detect hardcoded secrets.................................................Failed
+- hook id: gitleaks
+- exit code: 1
+
+○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     TOKEN_PRUEBA_G0 = "[1;3;mREDACTED[0m
+Secret:      [1;3;mREDACTED[0m
+RuleID:      github-pat
+Entropy:     5.021928
+File:        src/citas_api/token_prueba.py
+Line:        1
+Fingerprint: src/citas_api/token_prueba.py:github-pat:1
+
+[90m3:12PM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m3:12PM[0m [32mINF[0m [1mscanned ~61 bytes (61 bytes) in 57.8ms[0m
+[90m3:12PM[0m [33mWRN[0m [1mleaks found: 1[0m
+
+Contratos de arquitectura (import-linter)................................Passed
+[INFO] Restored changes from /home/victo/.cache/pre-commit/patch1796307132-10889.
+
+== CÓDIGO DE SALIDA: 1
