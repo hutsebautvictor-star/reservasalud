@@ -1,0 +1,7 @@
+== EVIDENCIA E14c · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=daf57f1 · hora=2026-12-11T12:03:13Z
+== QUÉ DEMUESTRA: G3 muestra la revisión pendiente
+== ORDEN: gh pr view 19 --json url,mergeStateStatus,reviewDecision
+
+{"mergeStateStatus":"BLOCKED","reviewDecision":"REVIEW_REQUIRED","url":"https://github.com/hutsebautvictor-star/reservasalud/pull/19"}
+
+== CÓDIGO DE SALIDA: 0

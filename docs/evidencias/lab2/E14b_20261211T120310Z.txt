@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=daf57f1 · hora=2026-12-11T12:03:10Z
+== QUÉ DEMUESTRA: G3 rechaza la fusión sin aprobación
+== ORDEN: gh pr merge 19 --squash --match-head-commit aa283f1faf58e9608e431b49c73df4b18c665220
+
+X Pull request #19 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1
