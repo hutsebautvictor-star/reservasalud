@@ -12,6 +12,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-02 | E028, con asistencia de IA | Línea base, requisitos, puertas de calidad y riesgos del Lab 2. |
+| 0.1 · cierre | 2026-12-11 | E028, con asistencia de IA | G0–G3 implantados y mediciones para citas-api v1.0.0. |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 <!-- Producto, usuarios, características críticas ISO/IEC 25010 y requisitos de calidad medibles. -->
@@ -79,27 +80,27 @@ El revisor tiene acceso como colaborador. En la Parte I se declararán los propi
 
 ## 7. Quality Gates  ·  Lab 2 (G0–G3), Lab 3 (G5), Lab 4 (G4), Lab 5 (G6)
 
-[E2 y E2b](../evidencias/lab2/INDICE.md) acreditan la protección inicial de `main` con PR obligatorio y 0 aprobaciones requeridas. La Parte I implantará los checks y la revisión obligatoria. Los criterios de G4–G6 son propuestas de planificación que se afinarán con los datos de sus laboratorios.
+[E2 y E2b](../evidencias/lab2/INDICE.md) acreditan la protección inicial de `main` con PR obligatorio y 0 aprobaciones requeridas. La Parte I implantó los cuatro checks requeridos y la aprobación obligatoria para fusionar en `main`. Los criterios de G4–G6 son propuestas de planificación que se afinarán con los datos de sus laboratorios.
 
 | Gate y estado | Criterio | Umbral | Acción | Responsable | Evidencia |
 |---|---|---|---|---|---|
-| G0 · Antes del commit · En implantación | Hooks de configuración, estilo, secretos y arquitectura con pre-commit, Ruff, Gitleaks e import-linter. | Todos los hooks aplicables pasan. Cero secretos detectados y cero contratos rotos. | Bloquea el commit si falla un hook. | Autor | E12a y E12b. [Plantilla de hooks](../../plantillas/pre-commit-config.yaml) |
-| G1 · CI · En implantación | Tres checks: «G1 · Build, estilo, arquitectura y pruebas», «G1 · SAST (Semgrep)» y «G1 · SCA (Trivy)». | Build, Ruff, arquitectura y pytest pasan. Semgrep completa el análisis con cero hallazgos bloqueantes. Trivy detecta **0 vulnerabilidades altas o críticas con corrección disponible** en `requirements.txt`. | Actions marca el fallo. El ruleset definitivo impedirá fusionar mientras falle algún check requerido. | Autor | E13a, E13b y E14a. [Plantilla del workflow](../../plantillas/calidad.yml) |
-| G2 · Código nuevo · En implantación | «G2 · SonarQube Cloud (Sonar way)» analiza el código nuevo e importa `coverage.xml` de G1. | Veredicto aprobado. E4 muestra calificación A en fiabilidad, seguridad y mantenibilidad, y 100 % de hotspots nuevos revisados. En I.2 se comprobará la configuración efectiva, incluidos cobertura ≥ 80 % y duplicación ≤ 3 % cuando se evalúen. | El check requerido impide fusionar si Sonar devuelve un fallo. | Autor | E13b, ejecución de Actions y veredicto de Sonar. |
-| G3 · Revisión y fusión · En implantación | Aprobación de un code owner distinto del autor y comprobación de condiciones de fusión en el ruleset. | Una aprobación válida del code owner, aprobación del último cambio revisable, invalidación de aprobaciones obsoletas, conversaciones resueltas, rama actualizada y los cuatro checks de G1 y G2 en verde. | El ruleset impide fusionar hasta que se cumplan las condiciones. | Revisor valida. Autor corrige. | E14b y E14c, revisión en el PR y ruleset. |
+| G0 · Antes del commit · Implantado | Hooks de configuración, estilo, secretos y arquitectura con pre-commit, Ruff, Gitleaks e import-linter. | Todos los hooks aplicables pasan. Cero secretos detectados y cero contratos rotos. | Bloquea el commit si falla un hook. | Autor | [Configuración activa](../../.pre-commit-config.yaml) · [E12a](../evidencias/lab2/E12a_20261203T141212Z.txt) · [E12b](../evidencias/lab2/E12b_20261203T141213Z.txt) |
+| G1 · CI · Implantado | «G1 · Build, estilo, arquitectura y pruebas», «G1 · SAST (Semgrep)» y «G1 · SCA (Trivy)». | Build, Ruff, arquitectura y pytest pasan. Semgrep registra cero hallazgos bloqueantes. Trivy registra cero vulnerabilidades altas o críticas con corrección disponible en `requirements.txt`. | Actions marca el fallo y el ruleset impide fusionar. | Autor | [Workflow activo](../../.github/workflows/calidad.yml) · [E13a](../evidencias/lab2/E13a_20261204T155032Z.txt) · [E13b](../evidencias/lab2/E13b_20261204T173411Z.txt) · [E14a](../evidencias/lab2/E14a_20261211T120222Z.txt) |
+| G2 · Código nuevo · Implantado | «G2 · SonarQube Cloud (Sonar way)» evalúa el código nuevo e importa `coverage.xml` de G1. | Sonar way aprobado. En código nuevo, calificación A en fiabilidad, seguridad y mantenibilidad, 100 % de hotspots revisados, cobertura ≥ 80 % y duplicación ≤ 3 % cuando se evalúan. | El check requerido impide fusionar si Sonar devuelve un fallo. | Autor | [E13b](../evidencias/lab2/E13b_20261204T173411Z.txt) · [Importación de cobertura y veredicto de Sonar](https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48781883027/job/149972461827) |
+| G3 · Revisión y fusión · Implantado | Aprobación de un code owner distinto del autor y comprobación de las condiciones de fusión. | Una aprobación válida del code owner, aprobación del último cambio revisable, invalidación de aprobaciones obsoletas, conversaciones resueltas, rama actualizada y los cuatro checks de G1 y G2 en verde. | El ruleset impide fusionar hasta que se cumplan las condiciones. | Revisor valida. Autor corrige. | [Ruleset activo](https://github.com/hutsebautvictor-star/reservasalud/rules/28496068) · [CODEOWNERS](../../.github/CODEOWNERS) · [E14b](../evidencias/lab2/E14b_20261211T120310Z.txt) · [E14c](../evidencias/lab2/E14c_20261211T120313Z.txt) |
 | G4 · Publicación · Planificado, Lab 4 | Comprobar la procedencia e integridad del artefacto de release. | Propuesta: cada artefacto lleva SBOM y suma verificable, y pasan los controles de publicación que se definan en Lab 4. | Bloquear la publicación si falla la verificación. | Autor y Tech Lead | Informes de verificación y artefactos de la release. |
 | G5 · Eficacia de pruebas · Planificado, Lab 3 | Verificar casos críticos con contratos y detectar regresiones con la suite ampliada y la mutación. | Propuesta: cero fallos en la suite obligatoria. Fijar el umbral de mutación tras medir la línea base del Lab 3. | Bloquear ante fallos de la suite y revisar inicialmente la puntuación de mutación. | Autor y revisor | Informes de pruebas, contratos y mutación. |
 | G6 · Operación · Planificado, Lab 5 | Comparar el SLI de reserva con el SLO RC-5 y su presupuesto de error. | Propuesta: ≥ 99 % de intentos elegibles con HTTP 201 en 30 días. | Avisar y revisar el despliegue y los cambios de riesgo si se agota el presupuesto. | Tech Lead | Panel y registro del presupuesto de error. |
 
-En I.2 se comprobará el ajuste para cambios pequeños. Si está activo, Sonar omite las condiciones de cobertura y duplicación hasta que haya al menos 20 líneas nuevas. El resultado actual de E4 procede del análisis automático de línea base. [Cálculo del quality gate en SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/standards/managing-quality-gates/introduction-to-quality-gates#quality-gate-fudge-factor)
+En el análisis de referencia, Sonar evaluó las condiciones de cambios nuevos y registró 96,9 % de cobertura y 0,0 % de duplicación. E4 conserva el análisis automático de línea base. [Job de Sonar en main](https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48781883027/job/149972461827)
 
 ## 8. Seguridad y cadena de suministro  ·  Lab 2 y Lab 4
 
-El Lab 2 combina Gitleaks para secretos, Semgrep para análisis estático, Trivy para dependencias, SonarQube Cloud para calidad y seguridad del código y Dependabot para avisos y actualizaciones. Dependabot ya está activado en [su configuración](../../.github/dependabot.yml). Las GitHub Actions y los hooks de la Parte I partirán de referencias fijadas. El autor revisará las actualizaciones y sus resultados antes de fusionarlas.
+El Lab 2 combina Gitleaks para secretos, Semgrep para análisis estático, Trivy para dependencias, SonarQube Cloud para calidad y seguridad del código y Dependabot para avisos y actualizaciones. Dependabot ya está activado en [su configuración](../../.github/dependabot.yml). El workflow de Calidad y los hooks de la Parte I usan referencias fijadas. El autor revisará las actualizaciones y sus resultados antes de fusionarlas.
 
 El autor registra el hallazgo confirmado, su severidad, revisión, responsable, fecha de detección y evidencia. El plazo del plan empieza al confirmar el hallazgo. Las vulnerabilidades **críticas se corrigen en 48 horas** y las **altas en 7 días**. Las demás se priorizan en el triaje. El revisor comprueba el resultado de la corrección y el Tech Lead decide sobre excepciones, dejando responsable, plazo y evidencia. Los detalles de información sensible y de vulnerabilidades sin corregir se registran en borradores privados.
 
-Trivy en G1 aplica el filtro de la plantilla a vulnerabilidades altas y críticas con corrección disponible. El registro de RC-1 conserva también los hallazgos pendientes de parche y su mitigación. [Configuración de filtros en Trivy](https://trivy.dev/docs/latest/guide/configuration/filtering/)
+Trivy en G1 aplica el filtro del workflow activo a vulnerabilidades altas y críticas con corrección disponible. El registro de RC-1 conserva también los hallazgos pendientes de parche y su mitigación. [Configuración de filtros en Trivy](https://trivy.dev/docs/latest/guide/configuration/filtering/)
 
 ## 9. Despliegue y gestión de cambios  ·  Lab 4
 
@@ -109,24 +110,28 @@ Trivy en G1 aplica el filtro de la plantilla a vulnerabilidades altas y crítica
 
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
 
-La columna v1.0.0 se rellenará al cierre del Lab 2 con mediciones obtenidas con las mismas reglas de recuento o con el cambio de método justificado.
+La columna v1.0.0 recoge las mediciones de `main` para `40daf46af12663e6db94b93deba745c5a0c738df`, tras fusionar el plan de partida. [CI del análisis de referencia](https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48781883027) · [Mediciones de SonarQube Cloud](https://sonarcloud.io/summary/overall?id=hutsebautvictor-star_reservasalud2)
 
 | Métrica | Línea base 0.9 | v1.0.0 | Evidencia |
 |---|---:|---|---|
-| Líneas de código | 431 | | E4 |
-| Mantenibilidad | A | | E4 |
-| Incidencias de mantenibilidad | 18 | | E4 |
-| Deuda técnica | 36 min | | E4 |
-| Ratio de deuda técnica | 0,3 % | | E4 |
-| Vulnerabilidades informadas | 7 en total. El hallazgo de C.5 se clasificó como BLOCKER. | | E4 y [diagnóstico C.5](../lab2-bitacora.md) |
-| Hotspots de seguridad | 0 | | E4 |
-| Duplicación | 0,0 % | | E4 |
-| V(G) de reserva y cancelación | 13 y 5 | | E5 |
-| Hotspot del servicio y de la capa HTTP | 240 y 15 | | E5 |
-| Concentración de cambios del autor principal del servicio | 8 de 10 (80 %) | | E5 |
-| Títulos Conventional Commits del historial original | 4 de 15 | | E5 |
+| Líneas de código | 431 | 411 | E4 y Sonar |
+| Mantenibilidad | A | A | E4 y Sonar |
+| Incidencias de mantenibilidad | 18 | 0 | E4 y Sonar |
+| Deuda técnica | 36 min | 0 min | E4 y Sonar |
+| Ratio de deuda técnica | 0,3 % | 0,0 % | E4 y Sonar |
+| Vulnerabilidades informadas por Sonar | 7 en total. El hallazgo de C.5 se clasificó como BLOCKER. | 0 | E4, [diagnóstico C.5](../lab2-bitacora.md) y Sonar |
+| Hotspots de seguridad | 0 | 0 | E4 y Sonar |
+| Duplicación | 0,0 % | 0,0 % | E4 y Sonar |
+| V(G) máxima en `src/` | 13 en `ServicioCitas.reservar` | 8 en [validar_solicitud](../../src/citas_api/dominio/modelos.py#L45) | E5 y Ruff |
+| V(G) de reserva y cancelación | 13 y 5 | 3 y 2 en los casos de uso. La regla de cancelación extraída tiene V(G) 4. | E5 y [casos de uso](../../src/citas_api/aplicacion/citas.py) |
+| Pruebas | — | 44 aprobadas. E10a desglosa 31 de caracterización y 13 unitarias. | [E10a](../evidencias/lab2/E10a_20261203T094404Z.txt) · [Pruebas en CI](https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48781883027/job/149972140197) |
+| Cobertura global en Sonar | — | 97,0 % global y 98,1 % de líneas | Sonar |
+| Vulnerabilidades de dependencias en Trivy | — | 0 altas o críticas con corrección disponible en `requirements.txt` | [Job de Trivy](https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48781883027/job/149972140660) |
+| Hotspot del servicio y de la capa HTTP | 240 y 15 | Medición histórica del servicio heredado y su capa HTTP | E5 |
+| Concentración de cambios del autor principal del servicio | 8 de 10 (80 %) | Medición histórica del servicio heredado | E5 |
+| Títulos Conventional Commits del historial original | 4 de 15 | 4 de 15 en `lab2-inicio` | E5 |
 
-Los valores se obtienen de [E4](../evidencias/lab2/E4_20261202T094039Z.txt) y [E5](../evidencias/lab2/E5_20261202T094817Z.txt). Los SLI y el SLO de operación se instrumentarán en el Lab 5.
+[E4](../evidencias/lab2/E4_20261202T094039Z.txt) y [E5](../evidencias/lab2/E5_20261202T094817Z.txt) registran la línea base. La complejidad de cierre se midió con Ruff 0.17.6 y `ruff check src --select C901 --config 'lint.mccabe.max-complexity=1' --output-format concise`. Los SLI y el SLO de operación se instrumentarán en el Lab 5.
 
 ## 13. Riesgos  ·  Lab 2
 
@@ -138,4 +143,4 @@ Los valores se obtienen de [E4](../evidencias/lab2/E4_20261202T094039Z.txt) y [E
 
 ## 14. Mejora continua y revisión  ·  Lab 2
 
-Al cierre de cada laboratorio y cuando cambie un umbral, un gate o el alcance del producto, el autor propone la revisión del plan en un PR. El revisor contrasta las evidencias. El profesor, como Tech Lead, decide los cambios de criterio y las excepciones. La tabla de versiones y el PR registran la fecha, la decisión y las evidencias utilizadas. En Parte J se compararán las mediciones de v1.0.0 con E4 y E5 para revisar los umbrales.
+Al cierre de cada laboratorio y cuando cambie un umbral, un gate o el alcance del producto, el autor propone la revisión del plan en un PR. El revisor contrasta las evidencias. El profesor, como Tech Lead, decide los cambios de criterio y las excepciones. La tabla de versiones y el PR registran la fecha, la decisión y las evidencias utilizadas. La comparación de cierre de v1.0.0 con E4 y E5 queda registrada en §12.
