@@ -1,0 +1,20 @@
+== EVIDENCIA E13a · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=ci/gates-g0-g2 · commit=2ca4a78 · hora=2026-12-04T15:50:32Z
+== QUÉ DEMUESTRA: G1 en rojo: Trivy bloquea cuatro CVE altas de python-multipart
+== ORDEN: bash -o pipefail -c 
+     gh api "repos/{owner}/{repo}/actions/jobs/$1/logs" | grep -E "CVE-|Total:" &&
+     gh pr checks "$2"
+    bash 145165947015 17
+
+2026-12-04T15:48:42.8219902Z Total: 4 (HIGH: 4, CRITICAL: 0)
+2026-12-04T15:48:42.8222538Z │ python-multipart │ CVE-2024-53981 │ HIGH     │ fixed  │ 0.0.17            │ 0.0.18        │ python-multipart: python-multipart has a DoS via deformation │
+2026-12-04T15:48:42.8224917Z │                  │ CVE-2026-24486 │          │        │                   │ 0.0.22        │ python-multipart: Python-Multipart: Arbitrary file write via │
+2026-12-04T15:48:42.8227130Z │                  │ CVE-2026-42561 │          │        │                   │ 0.0.27        │ python-multipart: python-multipart: Denial of Service via    │
+2026-12-04T15:48:42.8231839Z │                  │ CVE-2026-53539 │          │        │                   │ 0.0.30        │ python-multipart: Python-Multipart: Denial of Service via    │
+G1 · SCA (Trivy)	fail	27s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47368845428/job/145165947015	
+G1 · Build, estilo, arquitectura y pruebas	pass	45s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47368845428/job/145165946385	
+G1 · SAST (Semgrep)	pass	27s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47368845428/job/145165947231	
+G2 · SonarQube Cloud (Sonar way)	pass	49s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47368845428/job/145166448840	
+SonarCloud	pass	4s	https://github.com/hutsebautvictor-star/reservasalud/runs/145166943078	
+SonarCloud Code Analysis	pass	26s	https://sonarcloud.io/dashboard?id=hutsebautvictor-star_reservasalud2&pullRequest=17	
+
+== CÓDIGO DE SALIDA: 1

@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Identificador público del proyecto SonarQube Cloud de ReservaSalud"
+condition = "AND"
+paths = ['^sonar-project\.properties$']
+regexTarget = "secret"
+regexes = ['^hutsebautvictor-star_reservasalud2$']
