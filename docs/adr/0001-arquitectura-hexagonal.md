@@ -1,6 +1,6 @@
 # ADR-0001: Separar citas-api en puertos y adaptadores
 
-- **Estado:** propuesta
+- **Estado:** aceptada. La arquitectura se incorporó en el [PR #14](https://github.com/hutsebautvictor-star/reservasalud/pull/14).
 - **Fecha:** 2026-12-02
 - **Decisores:** autor, revisor asignado y profesor como Tech Lead.
 
