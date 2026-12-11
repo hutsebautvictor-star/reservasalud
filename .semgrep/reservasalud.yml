@@ -1,0 +1,11 @@
+rules:
+  - id: sql-construida-con-cadenas
+    languages: [python]
+    severity: ERROR
+    message: Usa SQL fijo y pasa los valores como parámetros enlazados.
+    metadata:
+      cwe: "CWE-89"
+      plan_acs: "§8 Seguridad"
+    patterns:
+      - pattern: sqlalchemy.text($CONSULTA, ...)
+      - pattern-not: sqlalchemy.text("...", ...)

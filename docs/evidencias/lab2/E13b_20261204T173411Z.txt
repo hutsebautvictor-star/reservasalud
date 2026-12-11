@@ -1,0 +1,12 @@
+== EVIDENCIA E13b · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=ci/gates-g0-g2 · commit=21d91be · hora=2026-12-04T17:34:11Z
+== QUÉ DEMUESTRA: G1 y G2 en verde: cuatro checks superados
+== ORDEN: gh pr checks 17
+
+G1 · Build, estilo, arquitectura y pruebas	pass	38s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47388017807/job/145233491668	
+G1 · SAST (Semgrep)	pass	22s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47388017807/job/145233492479	
+G1 · SCA (Trivy)	pass	22s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47388017807/job/145233492222	
+G2 · SonarQube Cloud (Sonar way)	pass	57s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/47388017807/job/145233919295	
+SonarCloud	pass	4s	https://github.com/hutsebautvictor-star/reservasalud/runs/145234473271	
+SonarCloud Code Analysis	pass	27s	https://sonarcloud.io/dashboard?id=hutsebautvictor-star_reservasalud2&pullRequest=17	
+
+== CÓDIGO DE SALIDA: 0
