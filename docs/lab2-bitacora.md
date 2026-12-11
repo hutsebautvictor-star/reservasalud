@@ -107,3 +107,4 @@ Proyección para 400 pruebas usando las medias por caso:
 Las 13 unitarias pasaron con PostgreSQL y Mailpit de pruebas detenidos. Esto verifica el requisito RC-3 de capacidad para ser probado del Plan de ACS. Las pruebas de cancelación mantienen fija la cita y cambian el instante del reloj: 24 h 01 min y 24 h exactas permiten cancelar, y 23 h 59 min conserva la cita activa. [E10b](evidencias/lab2/E10b_20261203T094432Z.txt)
 
 ## Sesión 4 (Partes I y J)
+- Prueba desechable de G3 para comprobar el requisito de aprobación.
