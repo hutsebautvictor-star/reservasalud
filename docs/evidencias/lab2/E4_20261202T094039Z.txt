@@ -1,0 +1,327 @@
+== EVIDENCIA E4 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/diagnostico-lab2 · commit=c5c3103 · hora=2026-12-02T09:40:39Z
+== QUÉ DEMUESTRA: Línea base de SonarQube Cloud en main
+== ORDEN: bash -e -o pipefail -c 
+        project=$1
+        metrics=$2
+        echo "=== SHA de origin/main ==="
+        revision=$(git rev-parse origin/main)
+        printf "%s\n" "$revision"
+        echo "=== Check de Sonar en GitHub ==="
+        gh api "repos/{owner}/{repo}/commits/$revision/check-runs" --jq "[.check_runs[] | select(.app.slug == \"sonarqubecloud\") | {head_sha, name, status, conclusion, details_url}]"
+        echo "=== Proyecto de SonarQube Cloud ==="
+        curl -fsS --max-time 15 "https://sonarcloud.io/api/components/show?component=$project" | python3 -m json.tool --no-ensure-ascii
+        echo "=== Historial de análisis ==="
+        curl -fsS --max-time 15 "https://sonarcloud.io/api/project_analyses/search?project=$project&branch=main&ps=100" | python3 -m json.tool --no-ensure-ascii
+        echo "=== Medidas actuales ==="
+        curl -fsS --max-time 15 "https://sonarcloud.io/api/measures/component?component=$project&branch=main&metricKeys=$metrics" | python3 -m json.tool --no-ensure-ascii
+        echo "=== Histórico de medidas ==="
+        curl -fsS --max-time 15 "https://sonarcloud.io/api/measures/search_history?component=$project&branch=main&metrics=$metrics&ps=100" | python3 -m json.tool --no-ensure-ascii
+        echo "=== Quality Gate y definición de código nuevo ==="
+        curl -fsS --max-time 15 "https://sonarcloud.io/api/qualitygates/project_status?projectKey=$project&branch=main" | python3 -m json.tool --no-ensure-ascii
+     bash hutsebautvictor-star_reservasalud2 ncloc,sqale_index,sqale_debt_ratio,sqale_rating,vulnerabilities,security_hotspots,duplicated_lines_density,code_smells
+
+=== SHA de origin/main ===
+c5c310307c0b5a5f6836b8de268bd7e623982816
+=== Check de Sonar en GitHub ===
+[{"conclusion":"success","details_url":"https://sonarcloud.io/dashboard?id=hutsebautvictor-star_reservasalud2\u0026branch=main","head_sha":"c5c310307c0b5a5f6836b8de268bd7e623982816","name":"SonarCloud Code Analysis","status":"completed"}]
+=== Proyecto de SonarQube Cloud ===
+{
+    "component": {
+        "organization": "hutsebautvictor-star",
+        "key": "hutsebautvictor-star_reservasalud2",
+        "name": "reservasalud",
+        "qualifier": "TRK",
+        "analysisDate": "2026-12-02T09:33:17+0000",
+        "tags": [],
+        "visibility": "public",
+        "leakPeriodDate": "2026-12-01T16:31:33+0000",
+        "version": "not provided"
+    },
+    "ancestors": []
+}
+=== Historial de análisis ===
+{
+    "paging": {
+        "pageIndex": 1,
+        "pageSize": 100,
+        "total": 3
+    },
+    "analyses": [
+        {
+            "key": "4efe2613-2675-4c3c-a620-b03993f01366",
+            "date": "2026-12-02T09:33:17+0000",
+            "events": [
+                {
+                    "key": "AaI2GhrmlU5RIOB6vV44",
+                    "category": "VERSION",
+                    "name": "not provided"
+                }
+            ],
+            "projectVersion": "not provided",
+            "manualNewCodePeriodBaseline": false,
+            "revision": "c5c310307c0b5a5f6836b8de268bd7e623982816"
+        },
+        {
+            "key": "6268964b-552b-49c0-82c5-923e421257cc",
+            "date": "2026-12-02T09:01:09+0000",
+            "events": [],
+            "projectVersion": "not provided",
+            "manualNewCodePeriodBaseline": false,
+            "revision": "4613c46fe65122ecc2aa2e65441d2db5d450115b"
+        },
+        {
+            "key": "78afb3ee-a4e2-4d57-83ee-3397f4ff26bb",
+            "date": "2026-12-01T16:31:33+0000",
+            "events": [],
+            "projectVersion": "not provided",
+            "manualNewCodePeriodBaseline": false,
+            "revision": "80b32bb78866833e51aa09f2aa460288ae2344a9"
+        }
+    ]
+}
+=== Medidas actuales ===
+{
+    "component": {
+        "id": "AaIyGvzes66LFqLOk5al",
+        "key": "hutsebautvictor-star_reservasalud2",
+        "name": "reservasalud",
+        "qualifier": "TRK",
+        "measures": [
+            {
+                "metric": "duplicated_lines_density",
+                "value": "0.0",
+                "bestValue": true
+            },
+            {
+                "metric": "code_smells",
+                "value": "18",
+                "bestValue": false
+            },
+            {
+                "metric": "ncloc",
+                "value": "431"
+            },
+            {
+                "metric": "vulnerabilities",
+                "value": "7",
+                "bestValue": false
+            },
+            {
+                "metric": "sqale_debt_ratio",
+                "value": "0.3",
+                "bestValue": false
+            },
+            {
+                "metric": "security_hotspots",
+                "value": "0",
+                "bestValue": true
+            },
+            {
+                "metric": "sqale_index",
+                "value": "36",
+                "bestValue": false
+            },
+            {
+                "metric": "sqale_rating",
+                "value": "1.0",
+                "bestValue": true
+            }
+        ]
+    }
+}
+=== Histórico de medidas ===
+{
+    "paging": {
+        "pageIndex": 1,
+        "pageSize": 100,
+        "total": 3
+    },
+    "measures": [
+        {
+            "metric": "vulnerabilities",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "7"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "7"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "7"
+                }
+            ]
+        },
+        {
+            "metric": "security_hotspots",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "0"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "0"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "0"
+                }
+            ]
+        },
+        {
+            "metric": "sqale_index",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "36"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "36"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "36"
+                }
+            ]
+        },
+        {
+            "metric": "sqale_rating",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "1.0"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "1.0"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "1.0"
+                }
+            ]
+        },
+        {
+            "metric": "duplicated_lines_density",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "0.0"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "0.0"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "0.0"
+                }
+            ]
+        },
+        {
+            "metric": "sqale_debt_ratio",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "0.3"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "0.3"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "0.3"
+                }
+            ]
+        },
+        {
+            "metric": "ncloc",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "431"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "431"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "431"
+                }
+            ]
+        },
+        {
+            "metric": "code_smells",
+            "history": [
+                {
+                    "date": "2026-12-01T16:31:33+0000",
+                    "value": "18"
+                },
+                {
+                    "date": "2026-12-02T09:01:09+0000",
+                    "value": "18"
+                },
+                {
+                    "date": "2026-12-02T09:33:17+0000",
+                    "value": "18"
+                }
+            ]
+        }
+    ]
+}
+=== Quality Gate y definición de código nuevo ===
+{
+    "projectStatus": {
+        "status": "OK",
+        "conditions": [
+            {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+            },
+            {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+            },
+            {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+            },
+            {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+            }
+        ],
+        "periods": [
+            {
+                "index": 1,
+                "mode": "previous_version",
+                "date": "2026-12-01T16:31:33+0000"
+            }
+        ],
+        "ignoredConditions": false
+    }
+}
+
+== CÓDIGO DE SALIDA: 0
