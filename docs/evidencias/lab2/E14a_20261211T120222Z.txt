@@ -1,0 +1,63 @@
+== EVIDENCIA E14a · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=daf57f1 · hora=2026-12-11T12:02:22Z
+== QUÉ DEMUESTRA: G1 bloquea la muestra estática
+== ORDEN: bash -o pipefail -c 
+    gh run view "$1" --job "$2" --log-failed &&
+    gh pr checks "$3"
+ bash 48778310571 149959827741 18
+
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	﻿2026-12-11T12:00:54.5521670Z ##[group]Run semgrep scan --config p/python --config .semgrep/ --error --metrics=off src
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:54.5522408Z [36;1msemgrep scan --config p/python --config .semgrep/ --error --metrics=off src[0m
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:54.5525844Z shell: sh -e {0}
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:54.5526164Z ##[endgroup]
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:56.7034974Z                
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:56.7035688Z                
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:56.7036596Z ┌─────────────┐
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:56.7037213Z │ Scan Status │
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:56.7037771Z └─────────────┘
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:56.7051516Z   Scanning 16 files tracked by git with 152 Code rules:
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:56.7068038Z   Scanning 16 files with 152 python rules.
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0012315Z                    
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0012924Z                    
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0013759Z ┌─────────────────┐
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0014143Z │ 2 Code Findings │
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0014516Z └─────────────────┘
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0014917Z                                   
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0015383Z     src/prueba_estatica_semgrep.py
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0016220Z    ❯❯❱ python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0016782Z           ❰❰ Blocking ❱❱
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0017309Z           sqlalchemy.text passes the constructed SQL statement to the database mostly unchanged. This means  
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0018063Z           that the usual SQL injection protections are not applied and this function is vulnerable to SQL    
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0018806Z           injection if user input can reach here. Use normal SQLAlchemy operators (such as `or_()`, `and_()`,
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0019627Z           etc.) to construct SQL.                                                                            
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0020227Z           Details: https://sg.run/yP1O                                                                       
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0020848Z                                                                                                              
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0021778Z             9┆ sqlalchemy.text("SELECT " + _literal_constante())
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0022162Z    
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0022619Z    ❯❯❱ semgrep.sql-construida-con-cadenas
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0023015Z           ❰❰ Blocking ❱❱
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0023503Z           Usa SQL fijo y pasa los valores como parámetros enlazados.
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0023937Z                                                                     
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0024488Z             9┆ sqlalchemy.text("SELECT " + _literal_constante())
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0024976Z 
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0074150Z                 
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0074769Z                 
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0075549Z ┌──────────────┐
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0076128Z │ Scan Summary │
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0076505Z └──────────────┘
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0076912Z ✅ Scan completed successfully.
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0077345Z  • Findings: 2 (2 blocking)
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0077716Z  • Rules run: 152
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0078094Z  • Targets scanned: 16
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0078554Z  • Parsed lines: ~100.0%
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0078986Z  • Scan was limited to files tracked by git
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0079890Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.0080449Z Ran 152 rules on 16 files: 2 findings.
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T12:00:57.2414079Z ##[error]Process completed with exit code 1.
+G1 · SAST (Semgrep)	fail	27s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48778310571/job/149959827741	
+G1 · Build, estilo, arquitectura y pruebas	pass	39s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48778310571/job/149959828095	
+G1 · SCA (Trivy)	pass	16s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48778310571/job/149959828069	
+G2 · SonarQube Cloud (Sonar way)	pass	46s	https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48778310571/job/149960207128	
+SonarCloud	pass	3s	https://github.com/hutsebautvictor-star/reservasalud/runs/149960574276	
+SonarCloud Code Analysis	pass	22s	https://sonarcloud.io/dashboard?id=hutsebautvictor-star_reservasalud2&pullRequest=18	
+
+== CÓDIGO DE SALIDA: 1
