@@ -22,3 +22,4 @@
 | E14a | G1 bloquea la muestra estática | [E14a_20261211T120222Z.txt](E14a_20261211T120222Z.txt) | `daf57f1` | [Calidad · bloqueo de Semgrep](https://github.com/hutsebautvictor-star/reservasalud/actions/runs/48778310571) |
 | E14b | G3 rechaza la fusión sin aprobación | [E14b_20261211T120310Z.txt](E14b_20261211T120310Z.txt) | `daf57f1` | [PR #19](https://github.com/hutsebautvictor-star/reservasalud/pull/19) |
 | E14c | G3 muestra la revisión pendiente | [E14c_20261211T120313Z.txt](E14c_20261211T120313Z.txt) | `daf57f1` | [PR #19](https://github.com/hutsebautvictor-star/reservasalud/pull/19) |
+| E15 | Release v1.0.0 con notas y paquete de evidencias | [E15_20261212T092312Z.txt](E15_20261212T092312Z.txt) | `53b7b3d` | [Release v1.0.0](https://github.com/hutsebautvictor-star/reservasalud/releases/tag/v1.0.0) |
