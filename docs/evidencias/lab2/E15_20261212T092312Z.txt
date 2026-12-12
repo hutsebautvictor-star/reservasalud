@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E028 · repo=hutsebautvictor-star/reservasalud · rama=docs/evidencia-e15 · commit=53b7b3d · hora=2026-12-12T09:23:12Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/hutsebautvictor-star/reservasalud/releases/assets/869418145","contentType":"application/x-gtar","createdAt":"2026-12-12T09:22:45Z","downloadCount":0,"id":"RA_kwDOWC7OTM4z0kSh","label":"","name":"evidencias-lab2-E028.tar.gz","size":15194,"state":"uploaded","updatedAt":"2026-12-12T09:22:45Z","url":"https://github.com/hutsebautvictor-star/reservasalud/releases/download/v1.0.0/evidencias-lab2-E028.tar.gz"},{"apiUrl":"https://api.github.com/repos/hutsebautvictor-star/reservasalud/releases/assets/869418144","contentType":"application/octet-stream","createdAt":"2026-12-12T09:22:45Z","downloadCount":0,"id":"RA_kwDOWC7OTM4z0kSg","label":"","name":"evidencias-lab2-E028.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-12T09:22:45Z","url":"https://github.com/hutsebautvictor-star/reservasalud/releases/download/v1.0.0/evidencias-lab2-E028.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/hutsebautvictor-star/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0
